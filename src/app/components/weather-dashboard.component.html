@@ -1,0 +1,34 @@
+<!-- src/app/components/weather-dashboard.component.html -->
+<section class="weather-app">
+  <h1>App Meteo</h1>
+
+  <p *ngIf="loading">Caricamento dati meteo...</p>
+
+  <div *ngIf="error" class="error-box">
+    <h2>Errore nel recupero dati</h2>
+    <p>{{ error.message }}</p>
+    <p *ngIf="error.status">Codice stato: {{ error.status }}</p>
+    <button type="button" (click)="retry()">Riprova</button>
+  </div>
+
+  <div *ngIf="!loading && !error" class="cards">
+    <article *ngFor="let item of weatherCards; trackBy: trackByCity" class="weather-card">
+      <header>
+        <h2>{{ item.city }}</h2>
+        <small>Origine dati: {{ item.source }}</small>
+      </header>
+
+      <p>Temperatura: {{ item.temperature }} {{ item.temperatureUnit }}</p>
+      <p>Vento: {{ item.windSpeed }} {{ item.windSpeedUnit }}</p>
+      <p>Condizione: {{ item.weatherLabel }}</p>
+      <p>Aggiornato: {{ item.updatedAt }}</p>
+
+      <h3>Previsione 3 giorni</h3>
+      <ul>
+        <li *ngFor="let day of item.forecast">
+          {{ day.date }} - min {{ day.min }} / max {{ day.max }} - {{ day.weatherLabel }}
+        </li>
+      </ul>
+    </article>
+  </div>
+</section>

@@ -1,59 +1,37 @@
-# Meteo
+# src/README.md
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.17.
+# Weather App Angular
 
-## Development server
+Applicazione meteo Angular con:
+- recupero dati da Open-Meteo
+- gestione errori API e rete
+- supporto a più città
+- caching locale con TTL
+- test unitari del service
 
-To start a local development server, run:
+## Avvio
 
-```bash
-ng serve
-```
+1. Installa le dipendenze:
+   npm install
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+2. Avvia il progetto:
+   ng serve
 
-## Code scaffolding
+3. Esegui i test:
+   ng test
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Scelte tecniche
 
-```bash
-ng generate component component-name
-```
+- API: Open-Meteo
+- HTTP client: Angular HttpClient
+- Test: HttpTestingController
+- Funzionalità avanzata: multi-città + cache locale
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Sicurezza ed etica
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Non salvare segreti o API key nel frontend.
+- Validare gli input lato client e lato server.
+- Non fidarsi mai dei dati esterni senza controlli.
+- Verificare la licenza dell’API e i limiti d’uso prima della pubblicazione.
+- Dichiarare quando parte del codice è stato generato con AI e rivederlo manualmente.
+- Usare il codice generato come supporto, non come sostituto della revisione tecnica.
