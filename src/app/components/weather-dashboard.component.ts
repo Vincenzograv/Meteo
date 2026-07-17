@@ -8,7 +8,8 @@ import { CityConfig, WeatherError, WeatherViewModel } from '../models/weather.mo
   selector: 'app-weather-dashboard',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './weather-dashboard.component.html'
+  templateUrl: './weather-dashboard.component.html',
+  styleUrl: './weather-dashboard.component.css'
 })
 export class WeatherDashboardComponent implements OnInit {
   cities: CityConfig[] = [
